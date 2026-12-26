@@ -1,9 +1,21 @@
-import Card from './Card';
+import { useState } from "react";
+import Card from "./Card";
 
-export default function Grid({ cards }) {
+export default function Grid({ cards, openedItems, finishedItems, onCardClick }) {
+
   const items = cards.map((item) => (
-    <Card key={item.id} item={item} isOpened={false} isFinished={false} />
+    <Card
+      key={item.id}
+      item={item}
+      isOpened={openedItems.includes(item.id)}
+      isFinished={finishedItems.includes(item.id)}
+      onCardClick={onCardClick}
+    />
   ));
 
-  return <ul className="cards">{items}</ul>;
+  return (
+    <>
+      <ul className="cards">{items}</ul>
+    </>
+  );
 }
