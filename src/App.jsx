@@ -15,7 +15,7 @@ export default function App() {
   const checkPair = (firstId, secondId) => {
     const firstCard = cards.find((item) => item.id === firstId);
     const secondCard = cards.find((item) => item.id === secondId);
-    if (first.url === second.url) {
+    if (firstCard.url === secondCard.url) {
       // Якщо картки співпадають, додаємо їх до списку завершених карток
       setFinishedItems((items) => [...items, firstId, secondId]);
       setOpenedItems([]);
