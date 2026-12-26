@@ -5,22 +5,13 @@ import { cards } from './data/data';
 export default function App() {
   const [openedItems, setOpenedItems] = useState([]);
   const [movesCount, setMovesCount] = useState(0);
-  const [finishedItems, setFinishedItems] = useState([]);
+  const finishedItems = ['5'];
 
   //кнопка для закриття всіх карток
   const handleReset = () => {
     setOpenedItems([]);
   };
 
-  const checkPair = (firstId, secondId) => {
-    const firstCard = cards.find((item) => item.id === firstId);
-    const secondCard = cards.find((item) => item.id === secondId);
-    if (first.url === second.url) {
-      // Якщо картки співпадають, додаємо їх до списку завершених карток
-      setFinishedItems((items) => [...items, firstId, secondId]);
-      setOpenedItems([]);
-    }
-  };
 
   // Обробляє натискання на картку та рахує ходи
   const handleCardClick = (id) => {
@@ -34,7 +25,6 @@ export default function App() {
       case 1:
         setOpenedItems((items) => [...items, id]);
         setMovesCount((count) => count + 1);
-        checkPair(openedItems[0], id);
         break;
       default:
         setOpenedItems([]);
